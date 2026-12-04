@@ -24,7 +24,7 @@
     <!-- Custom Styles -->
     <link rel="stylesheet" href="css/styles.css">
     
-    <!-- Favicon Placeholder -->
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
@@ -62,8 +62,7 @@
     <header id="main-nav">
         <div class="nav-container">
             <a href="#home" class="nav-brand">
-                <!-- Placeholder for YouTube Profile Picture -->
-                <img src="https://via.placeholder.com/48x48/000000/FFFFFF?text=SS" alt="Singh Studio Records Logo" class="brand-img">
+                <img src="assets/profile.jpg" alt="Singh Studio Records Logo" class="brand-img" onerror="this.src='https://via.placeholder.com/48x48/000000/FFFFFF?text=SS'">
                 <span class="brand-text">SINGH STUDIO</span>
             </a>
             
@@ -71,6 +70,7 @@
                 <a href="#home" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#beats" class="nav-link">Beats</a>
+                <a href="#services" class="nav-link">Services</a>
                 <a href="#videos" class="nav-link">Videos</a>
                 <a href="#instagram" class="nav-link">Instagram</a>
                 <a href="#contact" class="nav-link">Contact</a>
@@ -110,9 +110,8 @@
                 </div>
             </div>
             <div class="hero-visual reveal-image">
-                <!-- Placeholder for large profile/brand image -->
                 <div class="profile-frame neu-card">
-                    <img src="https://via.placeholder.com/400x400/000000/FFFFFF?text=Profile+Image" alt="Singh Studio Records Owner" class="profile-img">
+                    <img src="assets/profile.jpg" alt="Singh Studio Records Owner" class="profile-img" onerror="this.src='https://via.placeholder.com/400x400/000000/FFFFFF?text=Profile+Image'">
                 </div>
             </div>
         </div>
@@ -125,7 +124,7 @@
         <div class="container about-container">
             <div class="about-visual reveal-image">
                 <div class="neu-card about-img-wrapper">
-                    <img src="https://via.placeholder.com/500x600/000000/FFFFFF?text=Studio+Vibe" alt="Music Production Setup" class="about-img">
+                    <img src="assets/about.jpg" alt="Music Production Setup" class="about-img" onerror="this.src='https://via.placeholder.com/500x600/000000/FFFFFF?text=Studio+Vibe'">
                 </div>
             </div>
             <div class="about-content reveal-text">
@@ -206,65 +205,154 @@
             </div>
 
             <!-- Track Playlist -->
-<div class="track-list reveal-text">
-    <!-- TESTING 1 -->
-    <div class="track-item neu-card" 
-         data-src="assets/beats/2hollis%20-%20poster%20boy%20(slowed%20%2B%20reverb)%20lyrics%20-%20HyperTunes%20(youtube).mp3" 
-         data-title="Testing 1" 
-         data-artist="Singh Studio Records">
-        <span class="track-number">01</span>
-        <div class="track-info">
-            <span class="track-name">Testing 1</span>
-            <span class="track-genre">Slowed + Reverb</span>
-        </div>
-        <span class="track-duration">—</span>
-        <button class="neu-btn-icon play-track-btn" aria-label="Play Testing 1">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        </button>
-    </div>
+            <div class="track-list reveal-text">
+                <!-- TESTING 1 -->
+                <div class="track-item neu-card" 
+                     data-src="assets/beats/2hollis%20-%20poster%20boy%20(slowed%20%2B%20reverb)%20lyrics%20-%20HyperTunes%20(youtube).mp3" 
+                     data-title="Testing 1" 
+                     data-artist="Singh Studio Records">
+                    <span class="track-number">01</span>
+                    <div class="track-info">
+                        <span class="track-name">Testing 1</span>
+                        <span class="track-genre">Slowed + Reverb</span>
+                    </div>
+                    <span class="track-duration">—</span>
+                    <button class="neu-btn-icon play-track-btn" aria-label="Play Testing 1">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </button>
+                </div>
 
-    <!-- TESTING 2 -->
-    <div class="track-item neu-card" 
-         data-src="assets/beats/Dragon%20Ball%20Z%20-%20Perfect%20Cell%20Theme%20(US.%20Ver.)%20_%20Epic%20Cover_320k.mp3" 
-         data-title="Testing 2" 
-         data-artist="Singh Studio Records">
-        <span class="track-number">02</span>
-        <div class="track-info">
-            <span class="track-name">Testing 2</span>
-            <span class="track-genre">Epic Cover</span>
-        </div>
-        <span class="track-duration">—</span>
-        <button class="neu-btn-icon play-track-btn" aria-label="Play Testing 2">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        </button>
-    </div>
+                <!-- TESTING 2 -->
+                <div class="track-item neu-card" 
+                     data-src="assets/beats/Dragon%20Ball%20Z%20-%20Perfect%20Cell%20Theme%20(US.%20Ver.)%20_%20Epic%20Cover_320k.mp3" 
+                     data-title="Testing 2" 
+                     data-artist="Singh Studio Records">
+                    <span class="track-number">02</span>
+                    <div class="track-info">
+                        <span class="track-name">Testing 2</span>
+                        <span class="track-genre">Epic Cover</span>
+                    </div>
+                    <span class="track-duration">—</span>
+                    <button class="neu-btn-icon play-track-btn" aria-label="Play Testing 2">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </button>
+                </div>
 
-    <!-- TESTING 3 -->
-    <div class="track-item neu-card" 
-         data-src="assets/beats/music.mp3" 
-         data-title="Testing 3" 
-         data-artist="Singh Studio Records">
-        <span class="track-number">03</span>
-        <div class="track-info">
-            <span class="track-name">Testing 3</span>
-            <span class="track-genre">Original</span>
-        </div>
-        <span class="track-duration">—</span>
-        <button class="neu-btn-icon play-track-btn" aria-label="Play Testing 3">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        </button>
-    </div>
-</div>
+                <!-- TESTING 3 -->
+                <div class="track-item neu-card" 
+                     data-src="assets/beats/music.mp3" 
+                     data-title="Testing 3" 
+                     data-artist="Singh Studio Records">
+                    <span class="track-number">03</span>
+                    <div class="track-info">
+                        <span class="track-name">Testing 3</span>
+                        <span class="track-genre">Original</span>
+                    </div>
+                    <span class="track-duration">—</span>
+                    <button class="neu-btn-icon play-track-btn" aria-label="Play Testing 3">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </button>
+                </div>
+            </div>
             
             <!-- Hidden Audio Element for Web Audio API -->
             <audio id="main-audio" crossorigin="anonymous"></audio>
-        </div.>
+        </div>
     </section>
 
     <!-- ========================================== -->
-    <!-- LAYER 8: YOUTUBE SECTION                   -->
+    <!-- LAYER 8: SERVICES & PRICING                -->
     <!-- ========================================== -->
-    <section id="videos" class="section-padding">
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal-text">
+                <span class="section-tag">What I Offer</span>
+                <h2 class="section-title">Professional Services</h2>
+                <p class="section-subtitle">From raw vocals to radio-ready masters. Choose the service that fits your vision.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- RECORD -->
+                <div class="service-card neu-card reveal-image">
+                    <div class="service-icon neu-btn-icon large-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Record</h3>
+                    <p class="service-price">Starting at <span>₹999</span></p>
+                    <ul class="service-features">
+                        <li>Professional vocal booth</li>
+                        <li>High-quality condenser mic</li>
+                        <li>Up to 2 hours session</li>
+                        <li>Basic vocal editing</li>
+                        <li>Raw stems delivered</li>
+                    </ul>
+                    <a href="https://wa.me/918054186763?text=Hi,%20I'm%20interested%20in%20the%20RECORD%20service." target="_blank" rel="noopener noreferrer" class="neu-btn primary-btn full-width">
+                        Book Session
+                    </a>
+                </div>
+
+                <!-- MIX -->
+                <div class="service-card neu-card featured reveal-image">
+                    <div class="featured-badge">Most Popular</div>
+                    <div class="service-icon neu-btn-icon large-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+                            <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+                            <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/>
+                            <line x1="17" y1="16" x2="23" y2="16"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Mix</h3>
+                    <p class="service-price">Starting at <span>₹1,999</span></p>
+                    <ul class="service-features">
+                        <li>Full track mixing</li>
+                        <li>Vocal tuning & compression</li>
+                        <li>EQ, reverb, delay</li>
+                        <li>Up to 3 revisions</li>
+                        <li>WAV + MP3 delivery</li>
+                        <li>7-day turnaround</li>
+                    </ul>
+                    <a href="https://wa.me/918054186763?text=Hi,%20I'm%20interested%20in%20the%20MIX%20service." target="_blank" rel="noopener noreferrer" class="neu-btn primary-btn full-width">
+                        Start Mixing
+                    </a>
+                </div>
+
+                <!-- MASTER -->
+                <div class="service-card neu-card reveal-image">
+                    <div class="service-icon neu-btn-icon large-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Master</h3>
+                    <p class="service-price">Starting at <span>₹1,499</span></p>
+                    <ul class="service-features">
+                        <li>Industry-standard mastering</li>
+                        <li>Loudness optimization</li>
+                        <li>Streaming-ready output</li>
+                        <li>Up to 2 revisions</li>
+                        <li>48-hour turnaround</li>
+                    </ul>
+                    <a href="https://wa.me/918054186763?text=Hi,%20I'm%20interested%20in%20the%20MASTER%20service." target="_blank" rel="noopener noreferrer" class="neu-btn primary-btn full-width">
+                        Master My Track
+                    </a>
+                </div>
+            </div>
+
+            <div class="services-note reveal-text">
+                <p>💡 Need a custom package? <a href="https://wa.me/918054186763?text=Hi,%20I%20need%20a%20custom%20music%20production%20package." target="_blank" rel="noopener noreferrer" class="text-link">Chat with me on WhatsApp</a> for a tailored quote.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- LAYER 9: YOUTUBE SECTION                   -->
+    <!-- ========================================== -->
+    <section id="videos" class="section-padding bg-offset">
         <div class="container">
             <div class="section-header reveal-text">
                 <span class="section-tag">Visuals</span>
@@ -273,23 +361,34 @@
             </div>
             
             <div class="video-grid">
-                <!-- Placeholder for YouTube Embeds. Replace 'VIDEO_ID' with actual IDs -->
+                <!-- Video 1 -->
                 <div class="video-item neu-card reveal-image">
                     <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        <iframe src="https://www.youtube.com/embed/THByIyKaaQE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                     </div>
                     <div class="video-info">
-                        <h3>Beat Making Session #1</h3>
-                        <a href="https://youtube.com/@singh_studio2601" target="_blank" class="text-link">Watch on YouTube →</a>
+                        <h3>Featured Production 1</h3>
+                        <a href="https://youtu.be/THByIyKaaQE" target="_blank" class="text-link">Watch on YouTube →</a>
                     </div>
                 </div>
+                <!-- Video 2 -->
                 <div class="video-item neu-card reveal-image">
                     <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        <iframe src="https://www.youtube.com/embed/Ia2bWa991Ks" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                     </div>
                     <div class="video-info">
-                        <h3>Mixing & Mastering Tutorial</h3>
-                        <a href="https://youtube.com/@singh_studio2601" target="_blank" class="text-link">Watch on YouTube →</a>
+                        <h3>Featured Production 2</h3>
+                        <a href="https://youtu.be/Ia2bWa991Ks" target="_blank" class="text-link">Watch on YouTube →</a>
+                    </div>
+                </div>
+                <!-- Video 3 -->
+                <div class="video-item neu-card reveal-image">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/QQ-HpBISULE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Featured Production 3</h3>
+                        <a href="https://youtu.be/QQ-HpBISULE" target="_blank" class="text-link">Watch on YouTube →</a>
                     </div>
                 </div>
             </div>
@@ -303,9 +402,9 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- LAYER 9: INSTAGRAM SECTION                 -->
+    <!-- LAYER 10: INSTAGRAM SECTION                -->
     <!-- ========================================== -->
-    <section id="instagram" class="section-padding bg-offset">
+    <section id="instagram" class="section-padding">
         <div class="container">
             <div class="section-header reveal-text">
                 <span class="section-tag">Community</span>
@@ -314,21 +413,23 @@
             </div>
 
             <div class="instagram-grid">
-                <!-- Placeholders for IG Posts. Replace with actual images or embeds -->
-                <a href="https://www.instagram.com/singh_studio2601/" target="_blank" class="ig-item neu-card reveal-image">
-                    <img src="https://via.placeholder.com/300x300/000000/FFFFFF?text=IG+Post+1" alt="Instagram Post 1">
+                <!-- Reel 1 -->
+                <a href="https://www.instagram.com/reel/DfepyOfPM4m/" target="_blank" rel="noopener noreferrer" class="ig-item neu-card reveal-image">
+                    <img src="assets/instagram/reel1.jpg" alt="Instagram Reel 1" onerror="this.src='https://via.placeholder.com/300x300/000000/FFFFFF?text=Reel+1'">
                     <div class="ig-overlay">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                     </div>
                 </a>
-                <a href="https://www.instagram.com/singh_studio2601/" target="_blank" class="ig-item neu-card reveal-image">
-                    <img src="https://via.placeholder.com/300x300/000000/FFFFFF?text=IG+Post+2" alt="Instagram Post 2">
+                <!-- Reel 2 -->
+                <a href="https://www.instagram.com/reel/DfewtW6PkE0/" target="_blank" rel="noopener noreferrer" class="ig-item neu-card reveal-image">
+                    <img src="assets/instagram/reel2.jpg" alt="Instagram Reel 2" onerror="this.src='https://via.placeholder.com/300x300/000000/FFFFFF?text=Reel+2'">
                     <div class="ig-overlay">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                     </div>
                 </a>
-                <a href="https://www.instagram.com/singh_studio2601/" target="_blank" class="ig-item neu-card reveal-image">
-                    <img src="https://via.placeholder.com/300x300/000000/FFFFFF?text=IG+Post+3" alt="Instagram Post 3">
+                <!-- Reel 3 -->
+                <a href="https://www.instagram.com/reel/DfjL-BGPoNg/" target="_blank" rel="noopener noreferrer" class="ig-item neu-card reveal-image">
+                    <img src="assets/instagram/reel3.jpg" alt="Instagram Reel 3" onerror="this.src='https://via.placeholder.com/300x300/000000/FFFFFF?text=Reel+3'">
                     <div class="ig-overlay">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                     </div>
@@ -344,9 +445,9 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- LAYER 10: CONTACT & FEEDBACK               -->
+    <!-- LAYER 11: CONTACT & FEEDBACK               -->
     <!-- ========================================== -->
-    <section id="contact" class="section-padding">
+    <section id="contact" class="section-padding bg-offset">
         <div class="container contact-container">
             
             <!-- Direct Contact -->
@@ -372,7 +473,7 @@
                 <h3 class="form-title">Website Feedback</h3>
                 <p class="form-subtitle">Help me improve the studio experience. Your feedback is anonymous and appreciated.</p>
                 
-                <!-- IMPORTANT: Replace 'YOUR_FORMSPREE_ID' with actual Formspree endpoint (e.g., https://formspree.io/f/xbjqrzk) -->
+                <!-- IMPORTANT: Replace 'YOUR_FORMSPREE_ID' with actual Formspree endpoint -->
                 <form id="feedback-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
                     <div class="form-group">
                         <label for="rating">Rating</label>
@@ -405,12 +506,12 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- LAYER 11: FOOTER                           -->
+    <!-- LAYER 12: FOOTER                           -->
     <!-- ========================================== -->
     <footer id="main-footer">
         <div class="container footer-container">
             <div class="footer-brand">
-                <img src="https://via.placeholder.com/40x40/000000/FFFFFF?text=SS" alt="Singh Studio Records" class="footer-logo">
+                <img src="assets/profile.jpg" alt="Singh Studio Records" class="footer-logo" onerror="this.src='https://via.placeholder.com/40x40/000000/FFFFFF?text=SS'">
                 <div>
                     <h4 class="footer-title">SINGH STUDIO RECORDS</h4>
                     <p class="footer-slogan">RECORD • MIX • MASTER</p>
@@ -420,6 +521,7 @@
             <div class="footer-links">
                 <a href="#home">Home</a>
                 <a href="#beats">Beats</a>
+                <a href="#services">Services</a>
                 <a href="#videos">Videos</a>
                 <a href="#contact">Contact</a>
             </div>
@@ -441,10 +543,32 @@
         </div>
     </footer>
 
+    <!-- ========================================== -->
+    <!-- FLOATING NOW PLAYING WIDGET                -->
+    <!-- ========================================== -->
+    <aside id="now-playing" class="now-playing hidden" aria-label="Now playing">
+        <div class="now-playing-art">
+            <img id="np-art" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%237c3aed'/><text x='50%25' y='55%25' font-size='32' text-anchor='middle' fill='white' font-family='Arial'>♪</text></svg>" alt="Track art">
+            <div class="np-pulse"></div>
+        </div>
+        <div class="now-playing-info">
+            <span class="np-label">Now Playing</span>
+            <h4 class="np-title" id="np-title">—</h4>
+            <div class="np-progress">
+                <div class="np-progress-fill" id="np-progress-fill"></div>
+            </div>
+        </div>
+        <button id="np-toggle" class="neu-btn-icon" aria-label="Pause">
+            <svg id="np-play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg id="np-pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+    </aside>
+
     <!-- Custom JavaScript -->
+    <script src="js/ui-interactions.js" defer></script>
     <script src="js/audio-engine.js" defer></script>
     <script src="js/visualizer.js" defer></script>
-    <script src="js/ui-interactions.js" defer></script>
     <script src="js/analytics.js" defer></script>
+    <script src="js/now-playing.js" defer></script>
 </body>
-</html>
+    </html>
