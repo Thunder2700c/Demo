@@ -1,0 +1,408 @@
+/* =========================================
+   0. ENGINE CONFIG (CSS Variables)
+   ========================================= */
+:root {
+    /* Core Palette */
+    --bg-void: #0a0a0f;
+    --ui-base: #13131c;
+    --ui-base-light: #1a1a26;
+    --ui-base-dark: #08080d;
+    
+    /* Neumorphic Shadows */
+    --neu-dark: #050508;
+    --neu-light: #1f1f2e;
+    --neu-shadow-out: 8px 8px 16px var(--neu-dark), -8px -8px 16px var(--neu-light);
+    --neu-shadow-in: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
+    --neu-shadow-sm: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
+
+    /* Aurora Colors (Fate/Mana inspired) */
+    --aurora-1: #4f46e5; /* Indigo */
+    --aurora-2: #9333ea; /* Purple */
+    --aurora-3: #06b6d4; /* Cyan */
+
+    /* Typography */
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-accent: #a78bfa;
+
+    /* Spacing & Layout */
+    --content-max-w: 720px;
+    --ui-radius: 16px;
+    --ui-radius-sm: 12px;
+}
+
+/* =========================================
+   1. BASE & RESET
+   ========================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. LAYER 1: AURORA ENVIRONMENT
+   ========================================= */
+#aurora-environment {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background: var(--bg-void);
+}
+
+.aurora-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+
+.blob-1 {
+    width: 60vmax;
+    height: 60vmax;
+    background: radial-gradient(circle, var(--aurora-1) 0%, transparent 70%);
+    top: -20%;
+    left: -10%;
+    animation: drift1 25s infinite alternate ease-in-out;
+}
+
+.blob-2 {
+    width: 50vmax;
+    height: 50vmax;
+    background: radial-gradient(circle, var(--aurora-2) 0%, transparent 70%);
+    bottom: -20%;
+    right: -10%;
+    animation: drift2 30s infinite alternate ease-in-out;
+}
+
+.blob-3 {
+    width: 40vmax;
+    height: 40vmax;
+    background: radial-gradient(circle, var(--aurora-3) 0%, transparent 70%);
+    top: 40%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    animation: drift3 20s infinite alternate ease-in-out;
+}
+
+/* Liquid Drift Animations */
+@keyframes drift1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(20vw, 30vh) scale(1.2); }
+}
+@keyframes drift2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-25vw, -20vh) scale(1.1); }
+}
+@keyframes drift3 {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    100% { transform: translate(-30%, -60%) scale(1.3); }
+}
+
+/* Vignette to darken the center for text readability */
+#aurora-environment::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 30%, var(--bg-void) 80%);
+    pointer-events: none;
+}
+
+/* =========================================
+   3. LAYER 2: VISUALIZER CANVAS
+   ========================================= */
+#frequency-visualizer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* =========================================
+   4. LAYER 3: NEUMORPHIC HUD & UI
+   ========================================= */
+#main-hud {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 12px 24px;
+    background: var(--ui-base);
+    border-radius: 50px;
+    box-shadow: var(--neu-shadow-out);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.logo-text {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-accent);
+    letter-spacing: -0.02em;
+}
+
+.hud-center {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-primary);
+}
+
+.hud-right {
+    display: flex;
+    gap: 12px;
+}
+
+/* The Core Neumorphic Button */
+.neu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--ui-base);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: var(--ui-radius-sm);
+    box-shadow: var(--neu-shadow-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.neu-btn:hover {
+    color: var(--text-primary);
+}
+
+/* The "Press" effect */
+.neu-btn:active {
+    box-shadow: var(--neu-shadow-in);
+    transform: scale(0.96);
+}
+
+.neu-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* =========================================
+   5. LAYER 4: READING STAGE & TYPOGRAPHY
+   ========================================= */
+#reading-stage {
+    padding: 140px 24px 120px;
+    display: flex;
+    justify-content: center;
+}
+
+#chapter-container {
+    width: 100%;
+    max-width: var(--content-max-w);
+    /* We use a highly opaque dark glass to ensure text is readable over the aurora */
+    background: rgba(15, 15, 22, 0.85); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--ui-radius);
+    padding: 64px 48px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.chapter-meta {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chapter-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--aurora-3);
+    background: rgba(6, 182, 212, 0.1);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+}
+
+.chapter-title {
+    font-family: 'Lora', serif;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    background: linear-gradient(to right, #fff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.chapter-details {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Story Text */
+#text-scroll {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: #d1d5db; /* Slightly softened white for less eye strain */
+}
+
+#text-scroll p {
+    margin-bottom: 1.5em;
+    text-align: justify;
+    hyphens: auto;
+}
+
+#text-scroll p.first-paragraph::first-letter {
+    font-size: 3.5em;
+    float: left;
+    line-height: 0.8;
+    margin-right: 8px;
+    margin-top: 8px;
+    color: var(--text-accent);
+    font-weight: 600;
+}
+
+/* Chapter Navigation */
+.chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-btn {
+    width: auto;
+    padding: 0 24px;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* =========================================
+   6. LAYER 5: FLOATING AUDIO DECK
+   ========================================= */
+#audio-deck {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--ui-base);
+    border-radius: 50px;
+    box-shadow: var(--neu-shadow-out);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+}
+
+#audio-deck.hidden {
+    transform: translateY(100px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.deck-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.track-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.track-artist {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.deck-btn {
+    width: 36px;
+    height: 36px;
+}
+
+.deck-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   7. RESPONSIVE TWEAKS
+   ========================================= */
+@media (max-width: 768px) {
+    #main-hud {
+        width: calc(100% - 32px);
+        justify-content: space-between;
+        padding: 10px 16px;
+        gap: 16px;
+    }
+    
+    .hud-center {
+        display: none; /* Hide nav on mobile to save space, or move to a burger menu */
+    }
+
+    #chapter-container {
+        padding: 40px 24px;
+    }
+
+    .chapter-title {
+        font-size: 1.8rem;
+    }
+    
+    #text-scroll {
+        font-size: 1.05rem;
+        text-align: left;
+    }
+}
