@@ -1,15 +1,18 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const container = document.querySelector('.radial-container');
-    const orb = document.getElementById('radial-trigger');
-    const iconOpen = document.querySelector('.icon-open');
-    const iconClose = document.querySelector('.icon-close');
-    const items = document.querySelectorAll('.radial-item');
-    const backdrop = document.querySelector('.radial-backdrop');
-    const menu = document.querySelector('.radial-menu');
+document.addEventListener('DOMContentLoaded', function() {
+    var container = document.querySelector('.radial-container');
+    var orb = document.getElementById('radial-trigger');
+    var iconOpen = document.querySelector('.icon-open');
+    var iconClose = document.querySelector('.icon-close');
+    var items = document.querySelectorAll('.radial-item');
+    var backdrop = document.querySelector('.radial-backdrop');
+    var menu = document.querySelector('.radial-menu');
 
-    if (!container || !orb || typeof gsap === 'undefined') return;
+    if (!container || !orb || typeof gsap === 'undefined') {
+        console.log('Radial menu: missing elements or GSAP');
+        return;
+    }
 
-    let isOpen = false;
+    var isOpen = false;
 
     function toggleMenu() {
         if (isOpen) {
@@ -24,23 +27,21 @@ document.addEventListener('DOMContentLoaded', () => {
         menu.classList.add('active');
         if (backdrop) backdrop.classList.add('show');
 
+        // Swap icons
         gsap.to(iconOpen, { rotation: 180, opacity: 0, scale: 0.5, duration: 0.3, ease: 'back.in(2)' });
         gsap.to(iconClose, { rotation: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', delay: 0.1 });
 
-        // Calculate radius based on screen size
-        const R = window.innerWidth < 768 ? 100 : 130;
-        const n = items.length;
-        
-        items.forEach((item, i) => {
-            // Start from center (0, 0)
-            const startAngle = -90; // Start from top
-            const angleStep = 360 / n;
-            const angle = (startAngle + angleStep * i) * Math.PI / 180;
-            
-            const x = Math.cos(angle) * R;
-            const y = Math.sin(angle) * R;
-            
-            // Animate from center outward
+        // Calculate radius
+        var R = window.innerWidth < 768 ? 100 : 130;
+        var n = items.length;
+
+        items.forEach(function(item, i) {
+            var startAngle = -90;
+            var angleStep = 360 / n;
+            var angle = (startAngle + angleStep * i) * Math.PI / 180;
+            var x = Math.cos(angle) * R;
+            var y = Math.sin(angle) * R;
+
             gsap.fromTo(item,
                 { x: 0, y: 0, scale: 0.2, opacity: 0, rotation: 0 },
                 {
@@ -66,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
         gsap.to(iconClose, { rotation: -180, opacity: 0, scale: 0.5, duration: 0.3, ease: 'back.in(2)' });
         gsap.to(iconOpen, { rotation: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', delay: 0.08 });
 
-        items.forEach((item, i) => {
+        items.forEach(function(item, i) {
             gsap.to(item, {
                 x: 0,
                 y: 0,
@@ -81,32 +82,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     orb.addEventListener('click', toggleMenu);
-    
+
     if (backdrop) {
         backdrop.addEventListener('click', closeMenu);
     }
 
-    items.forEach(item => {
-        item.addEventListener('click', (e) => {
+    items.forEach(function(item) {
+        item.addEventListener('click', function(e) {
             e.preventDefault();
-            const href = item.dataset.href;
-            
+            var href = item.getAttribute('data-href');
             gsap.to(item, {
                 scale: 1.5,
                 opacity: 0,
                 duration: 0.3,
                 ease: 'power2.in',
-                onComplete: () => {
+                onComplete: function() {
                     window.location.href = href;
                 }
             });
         });
     });
 
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && isOpen) closeMenu();
     });
 
-    // Idle floating animation
+    // Idle float animation
     gsap.to(container, { y: -6, duration: 2, ease: 'sine.inOut', repeat: -1, yoyo: true });
 });
