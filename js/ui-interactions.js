@@ -207,3 +207,40 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 })();
+
+// ==========================================
+// NAVBAR LIQUID GLASS SCROLL EFFECT
+// ==========================================
+(function() {
+    const nav = document.getElementById('main-nav');
+    if (!nav || typeof ScrollTrigger === 'undefined') return;
+
+    ScrollTrigger.create({
+        start: "top -80",
+        onEnter: () => nav.classList.add('scrolled'),
+        onLeaveBack: () => nav.classList.remove('scrolled')
+    });
+})();
+
+// ==========================================
+// COOKIE CONSENT LOGIC
+// ==========================================
+(function() {
+    const banner = document.getElementById('cookie-banner');
+    const acceptBtn = document.getElementById('accept-cookies');
+    
+    if (!banner || !acceptBtn) return;
+
+    // Check if already accepted
+    if (!localStorage.getItem('ssr_cookies_accepted')) {
+        // Show banner after a slight delay
+        setTimeout(() => {
+            banner.classList.add('show');
+        }, 1500);
+    }
+
+    acceptBtn.addEventListener('click', () => {
+        localStorage.setItem('ssr_cookies_accepted', 'true');
+        banner.classList.remove('show');
+    });
+})();
