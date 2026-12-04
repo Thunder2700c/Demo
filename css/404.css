@@ -1,64 +1,184 @@
-/* Add this to your existing 404.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&display=swap');
 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #050508;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Liquid Background */
+.liquid-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #0a0a12 0%, #000000 100%);
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.8;
+    mix-blend-mode: screen;
+}
+
+.blob-1 {
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+    top: -20%;
+    left: -10%;
+    animation: float1 18s infinite alternate ease-in-out;
+}
+
+.blob-2 {
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+    bottom: -20%;
+    right: -10%;
+    animation: float2 22s infinite alternate ease-in-out;
+}
+
+.blob-3 {
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+    top: 30%;
+    left: 30%;
+    animation: float3 15s infinite alternate ease-in-out;
+}
+
+@keyframes float1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(20vw, 30vh) scale(1.2); }
+}
+
+@keyframes float2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-25vw, -20vh) scale(1.1); }
+}
+
+@keyframes float3 {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    100% { transform: translate(-30%, -60%) scale(1.3); }
+}
+
+/* Glass Container */
+.glass-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Glass Card */
 .glass-card {
     position: relative;
-    background: var(--glass-bg);
+    width: 90%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(40px) saturate(180%);
     -webkit-backdrop-filter: blur(40px) saturate(180%);
     border-radius: 40px;
     padding: 60px 40px;
     text-align: center;
-    color: var(--text-primary);
-    box-shadow: 
+    color: #ffffff;
+    box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.5),
-        inset 0 1px 1px var(--glass-highlight),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5),
         inset 0 -1px 1px rgba(255, 255, 255, 0.1),
-        0 0 0 1px var(--glass-border);
-    transform-style: preserve-3d;
+        0 0 0 1px rgba(255, 255, 255, 0.25);
+    overflow: hidden;
     animation: cardEntrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     opacity: 0;
     transform: translateY(30px) scale(0.95);
-    overflow: hidden; /* Important for texture */
 }
 
-/* Texture overlay using your anime character */
+@keyframes cardEntrance {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Texture overlay (anime character) */
 .glass-card::before {
     content: '';
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 200px;
-    height: 200px;
-    background-image: url('/assets/texture.png'); /* Your anime character image */
+    bottom: -20px;
+    right: -20px;
+    width: 180px;
+    height: 180px;
+    background-image: url('/assets/texture.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    opacity: 0.08; /* Very subtle - adjust as needed */
+    opacity: 0.12;
     pointer-events: none;
     z-index: 0;
-    filter: blur(1px);
+    transform: rotate(-15deg);
 }
 
-/* Make sure content is above texture */
 .glass-card > * {
     position: relative;
     z-index: 1;
 }
 
-/* Alternative: Corner decoration instead of center */
-.glass-card::after {
-    content: '';
-    position: absolute;
-    bottom: -20px;
-    right: -20px;
-    width: 150px;
-    height: 150px;
-    background-image: url('/assets/texture.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0.12;
-    pointer-events: none;
-    z-index: 0;
-    transform: rotate(-15deg);
+.error-code {
+    font-size: clamp(6rem, 15vw, 9rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 10px;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.error-title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.error-text {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    font-weight: 400;
+}
+
+.error-text.small {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+    .glass-card {
+        padding: 40px 24px;
+        border-radius: 32px;
+    }
+    .blob { filter: blur(60px); }
 }
