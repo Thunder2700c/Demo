@@ -4,8 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Lost in the Mix | Singh Studio Records</title>
-    
-    <!-- Root-relative paths to fix Vercel routing -->
     <link rel="stylesheet" href="/css/404.css">
     <link rel="stylesheet" href="/css/radial-menu.css">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -23,26 +21,23 @@
             <h1 class="error-code">404</h1>
             <h2 class="error-title">Lost in the Mix</h2>
             <p class="error-text">
-                Looks like this track doesn't exist, or the file got corrupted in the render. 
-                <br><br>
-                <strong>Hold the orb below</strong> to open the navigation wheel and drag to select your destination.
+                Looks like this track doesn't exist, or the file got corrupted in the render.
+            </p>
+            <p class="error-text" style="font-size: 0.9rem; opacity: 0.7;">
+                Tap the orb below to navigate.
             </p>
         </div>
     </main>
 
-    <!-- DARK BACKDROP -->
     <div class="radial-backdrop"></div>
 
-    <!-- THE RADIAL MENU -->
     <div class="radial-container">
         <div class="orb-glow"></div>
 
         <button id="radial-trigger" aria-label="Open navigation menu">
-            <!-- Compass Icon (Visible when closed) -->
             <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
             </svg>
-            <!-- X Icon (Visible when open) -->
             <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -72,7 +67,6 @@
         </div>
     </div>
 
-    <!-- GSAP first, then the menu -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="/js/radial-menu.js" defer></script>
 </body>
