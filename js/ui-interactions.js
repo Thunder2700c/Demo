@@ -155,3 +155,55 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 });
+
+/**
+ * DOCK NAVIGATION — Scroll spy + GSAP entrance
+ */
+(function() {
+    const dock = document.getElementById('bottom-dock');
+    if (!dock) return;
+
+    const dockBtns = dock.querySelectorAll('.dock-btn');
+    const sections = document.querySelectorAll('section[id]');
+
+    // Scroll spy: highlight the dock button matching the visible section
+    function updateDock() {
+        const scrollPos = window.scrollY + 180;
+        let currentId = 'home';
+
+        sections.forEach(section => {
+            if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+                currentId = section.getAttribute('id');
+            }
+        });
+
+        dockBtns.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.target === currentId);
+        });
+    }
+
+    window.addEventListener('scroll', updateDock, { passive: true });
+    updateDock();
+
+    // GSAP entrance after loader disappears
+    window.addEventListener('load', () => {
+        if (typeof gsap === 'undefined') return;
+        setTimeout(() => {
+            gsap.fromTo(dock,
+                { y: 90, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.9, ease: 'elastic.out(1, 0.6)' }
+            );
+        }, 900); // matches loader timing
+    });
+
+    // Tap feedback: pulse the active squircle
+    dockBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (typeof gsap === 'undefined') return;
+            gsap.fromTo(btn.querySelector('.dock-icon-wrap'),
+                { scale: 0.85 },
+                { scale: 1, duration: 0.4, ease: 'back.out(2)' }
+            );
+        });
+    });
+})();
