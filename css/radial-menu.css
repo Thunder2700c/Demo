@@ -1,3 +1,6 @@
+/* =========================================
+   RADIAL MENU v5 (PERFECT CENTERING)
+   ========================================= */
 .radial-container {
     position: fixed;
     bottom: 40px;
@@ -58,21 +61,13 @@
     pointer-events: none;
 }
 
-.icon-open {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-    transition: opacity 0.3s, transform 0.3s;
-}
+.icon-open { opacity: 1; transform: rotate(0deg) scale(1); transition: opacity 0.3s, transform 0.3s; }
+.icon-close { opacity: 0; transform: rotate(-90deg) scale(0.5); transition: opacity 0.3s, transform 0.3s; }
 
-.icon-close {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.5);
-    transition: opacity 0.3s, transform 0.3s;
-}
-
+/* THE FIX: 0x0 container exactly at orb center */
 .radial-menu {
     position: absolute;
-    top: 36px;
+    top: 36px; /* Half of 72px orb */
     left: 36px;
     width: 0;
     height: 0;
@@ -84,10 +79,13 @@
     pointer-events: auto;
 }
 
+/* THE FIX: 50% + negative margin guarantees perfect center */
 .radial-item {
     position: absolute;
-    top: -28px;
-    left: -28px;
+    top: 50%;
+    left: 50%;
+    margin-top: -28px; /* Half of 56px height */
+    margin-left: -28px; /* Half of 56px width */
     width: 56px;
     height: 56px;
     border-radius: 50%;
@@ -104,7 +102,7 @@
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
     opacity: 0;
-    transform: translate(0px, 0px) scale(0.2);
+    transform: scale(0.2);
     will-change: transform, opacity;
 }
 
@@ -113,27 +111,12 @@
     border-color: rgba(255, 255, 255, 0.8);
 }
 
-.radial-item svg {
-    width: 20px;
-    height: 20px;
-    pointer-events: none;
-}
-
-.radial-item span {
-    font-size: 0.55rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 2px;
-    pointer-events: none;
-}
+.radial-item svg { width: 20px; height: 20px; pointer-events: none; }
+.radial-item span { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; pointer-events: none; }
 
 .radial-backdrop {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
@@ -143,14 +126,8 @@
     transition: opacity 0.3s ease;
 }
 
-.radial-backdrop.show {
-    opacity: 1;
-    pointer-events: auto;
-}
+.radial-backdrop.show { opacity: 1; pointer-events: auto; }
 
 @media (max-width: 768px) {
-    .radial-container {
-        bottom: 110px;
-        right: 20px;
-    }
+    .radial-container { bottom: 110px; right: 20px; }
 }
