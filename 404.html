@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Track Not Found | Singh Studio Records</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .error-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+        .error-code { font-family: 'Syne', sans-serif; font-size: clamp(6rem, 15vw, 12rem); font-weight: 800; color: var(--text-primary); line-height: 1; margin-bottom: 16px; text-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light); }
+        .error-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; color: var(--text-accent); }
+        .error-text { color: var(--text-secondary); margin-bottom: 32px; max-width: 400px; margin-left: auto; margin-right: auto; }
+        .broken-record { width: 120px; height: 120px; margin: 0 auto 32px; background: var(--surface); border-radius: 50%; box-shadow: var(--neu-shadow-out); display: flex; align-items: center; justify-content: center; position: relative; }
+        .broken-record::after { content: ''; width: 40px; height: 40px; background: var(--bg-base); border-radius: 50%; box-shadow: var(--neu-shadow-in); }
+        .crack { position: absolute; width: 2px; height: 60px; background: var(--text-primary); top: 0; left: 50%; transform-origin: bottom center; transform: rotate(45deg); }
+    </style>
+</head>
+<body>
+    <div id="aurora-environment" aria-hidden="true">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+    </div>
+
+    <div class="error-container">
+        <div>
+            <div class="broken-record reveal-image">
+                <div class="crack"></div>
+            </div>
+            <h1 class="error-code reveal-text">404</h1>
+            <h2 class="error-title reveal-text">Track Not Found</h2>
+            <p class="error-text reveal-text">Looks like this track got lost in the mix, or the file was never uploaded to the studio.</p>
+            <a href="index.html" class="neu-btn primary-btn reveal-text">Return to Home Studio</a>
+        </div>
+    </div>
+
+    <script src="js/ui-interactions.js" defer></script>
+</body>
+</html>
