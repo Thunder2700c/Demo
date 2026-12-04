@@ -1,6 +1,5 @@
 /* =========================================
-   iOS 27 LIQUID GLASS RADIAL MENU v3 (TAP)
-   Tap to open, Tap item to go, Tap X to close
+   iOS 27 LIQUID GLASS RADIAL MENU v4 (FIXED)
    ========================================= */
 .radial-container {
     position: fixed;
@@ -9,13 +8,11 @@
     z-index: 9999;
     width: 72px;
     height: 72px;
-    /* Prevent text selection */
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
 }
 
-/* Soft glow behind the orb */
 .orb-glow {
     position: absolute;
     inset: -20px;
@@ -26,7 +23,6 @@
     z-index: 0;
 }
 
-/* The Orb Button */
 .radial-trigger {
     position: relative;
     width: 72px;
@@ -62,26 +58,26 @@
 
 .icon-close { opacity: 0; transform: rotate(-90deg) scale(0.5); }
 
-/* The Wheel Container */
+/* Wheel container - MUST be centered on orb */
 .radial-menu {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 36px; /* Half of orb height (72/2) */
+    left: 36px; /* Half of orb width (72/2) */
     width: 0;
     height: 0;
     z-index: 1;
-    pointer-events: none; /* Ignore clicks when closed */
+    pointer-events: none;
 }
 
 .radial-menu.active {
-    pointer-events: auto; /* Enable clicks when open */
+    pointer-events: auto;
 }
 
-/* Individual Menu Items */
+/* Items - start at center (0,0) */
 .radial-item {
     position: absolute;
-    top: -28px;
-    left: -28px;
+    top: -28px; /* Half of item height */
+    left: -28px; /* Half of item width */
     width: 56px;
     height: 56px;
     border-radius: 50%;
@@ -98,7 +94,7 @@
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
     opacity: 0;
-    transform: scale(0.2);
+    transform: translate(0, 0) scale(0.2);
     will-change: transform, opacity;
     transition: background 0.2s, border-color 0.2s;
 }
@@ -111,7 +107,6 @@
 .radial-item svg { width: 20px; height: 20px; }
 .radial-item span { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
 
-/* Dark backdrop while wheel is open */
 .radial-backdrop {
     position: fixed;
     inset: 0;
@@ -131,4 +126,4 @@
 
 @media (max-width: 768px) {
     .radial-container { bottom: 110px; right: 20px; }
-   }
+}
