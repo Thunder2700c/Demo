@@ -1496,3 +1496,125 @@ textarea:focus {
         max-width: none;
     }
 }
+
+/* =========================================
+   17. FLOATING DOCK NAVIGATION (Instagram-style)
+   ========================================= */
+#bottom-dock {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom)); /* iPhone notch safe area */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 28px;
+    box-shadow: var(--neu-shadow-out), 0 8px 32px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.dock-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+    color: var(--text-primary);
+    transition: transform 0.2s var(--ease-spring);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dock-btn:active {
+    transform: scale(0.88);
+}
+
+.dock-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    transition: all 0.35s var(--ease-out);
+}
+
+.dock-icon-wrap svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Active state: soft inset squircle like Instagram's home button */
+.dock-btn.active .dock-icon-wrap {
+    background-color: var(--bg-base);
+    box-shadow: var(--neu-shadow-in);
+    color: var(--text-accent);
+}
+
+/* Profile avatar button */
+.dock-profile .dock-icon-wrap {
+    border-radius: 50%;
+    overflow: hidden;
+    width: 40px;
+    height: 40px;
+    box-shadow: var(--neu-shadow-sm);
+}
+
+.dock-profile .dock-icon-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dock-btn.active.dock-profile .dock-icon-wrap {
+    box-shadow: var(--neu-shadow-in);
+    outline: 2px solid var(--text-accent);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   18. MOBILE ADJUSTMENTS FOR DOCK
+   ========================================= */
+@media (max-width: 1024px) {
+    /* Hide hamburger + top links — the dock handles navigation now */
+    #mobile-menu-btn {
+        display: none !important;
+    }
+    .nav-links {
+        display: none !important;
+    }
+
+    /* Top nav becomes a centered brand pill */
+    .nav-container {
+        justify-content: center;
+        padding: 10px 20px;
+    }
+
+    /* Brand text fits on small screens */
+    .brand-text {
+        font-size: 0.82rem;
+        letter-spacing: 0.02em;
+    }
+
+    /* Extra bottom padding so footer/content never hides behind dock */
+    body {
+        padding-bottom: 110px;
+    }
+
+    /* Lift the Now Playing widget above the dock */
+    #now-playing {
+        bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+}
+
+/* Desktop: dock hidden (top nav already handles it) */
+@media (min-width: 1025px) {
+    #bottom-dock {
+        display: none;
+    }
+}
