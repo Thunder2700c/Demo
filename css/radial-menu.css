@@ -1,5 +1,5 @@
 /* =========================================
-   RADIAL MENU v5 (PERFECT CENTERING)
+   RADIAL MENU v6 (BULLETPROOF CENTERING)
    ========================================= */
 .radial-container {
     position: fixed;
@@ -64,10 +64,10 @@
 .icon-open { opacity: 1; transform: rotate(0deg) scale(1); transition: opacity 0.3s, transform 0.3s; }
 .icon-close { opacity: 0; transform: rotate(-90deg) scale(0.5); transition: opacity 0.3s, transform 0.3s; }
 
-/* THE FIX: 0x0 container exactly at orb center */
+/* Menu container - positioned at orb center */
 .radial-menu {
     position: absolute;
-    top: 36px; /* Half of 72px orb */
+    top: 36px;
     left: 36px;
     width: 0;
     height: 0;
@@ -79,15 +79,15 @@
     pointer-events: auto;
 }
 
-/* THE FIX: 50% + negative margin guarantees perfect center */
+/* Items - start at origin (0,0) of menu container */
 .radial-item {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    margin-top: -28px; /* Half of 56px height */
-    margin-left: -28px; /* Half of 56px width */
+    top: 0;
+    left: 0;
     width: 56px;
     height: 56px;
+    margin-top: -28px;
+    margin-left: -28px;
     border-radius: 50%;
     display: flex;
     flex-direction: column;
@@ -102,7 +102,7 @@
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
     opacity: 0;
-    transform: scale(0.2);
+    transform: translate(0px, 0px) scale(0.2);
     will-change: transform, opacity;
 }
 
