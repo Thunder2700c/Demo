@@ -1,0 +1,217 @@
+/* =========================================
+   iOS 27 LIQUID GLASS 404 ENGINE
+   File: css/404.css
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&display=swap');
+
+:root {
+    /* iOS 27 Liquid Palette */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --glass-highlight: rgba(255, 255, 255, 0.5);
+    --glass-shadow: rgba(0, 0, 0, 0.25);
+    
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --accent-glow: rgba(120, 100, 255, 0.6);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #050508;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   1. FLUID LIQUID BACKGROUND
+   ========================================= */
+.liquid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #0a0a12 0%, #000000 100%);
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.8;
+    will-change: transform;
+    mix-blend-mode: screen;
+}
+
+.blob-1 {
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+    top: -20%;
+    left: -10%;
+    animation: float1 18s infinite alternate ease-in-out;
+}
+
+.blob-2 {
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+    bottom: -20%;
+    right: -10%;
+    animation: float2 22s infinite alternate ease-in-out;
+}
+
+.blob-3 {
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+    top: 30%;
+    left: 30%;
+    animation: float3 15s infinite alternate ease-in-out;
+}
+
+@keyframes float1 {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { transform: translate(20vw, 30vh) scale(1.2) rotate(45deg); }
+}
+@keyframes float2 {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { transform: translate(-25vw, -20vh) scale(1.1) rotate(-45deg); }
+}
+@keyframes float3 {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    100% { transform: translate(-30%, -60%) scale(1.3); }
+}
+
+/* =========================================
+   2. THE GLASS CONTAINER
+   ========================================= */
+.glass-container {
+    width: 90%;
+    max-width: 500px;
+    padding: 20px;
+    perspective: 1000px;
+}
+
+.glass-card {
+    position: relative;
+    background: var(--glass-bg);
+    /* The core iOS 27 Glass Magic */
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 40px;
+    padding: 60px 40px;
+    text-align: center;
+    color: var(--text-primary);
+    
+    /* Complex multi-layer shadow for 3D depth and specular highlights */
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.1),
+        0 0 0 1px var(--glass-border);
+        
+    transform-style: preserve-3d;
+    animation: cardEntrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+}
+
+@keyframes cardEntrance {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   3. TYPOGRAPHY & ELEMENTS
+   ========================================= */
+.error-code {
+    font-size: clamp(6rem, 15vw, 9rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 10px;
+    letter-spacing: -0.05em;
+    
+    /* Liquid Text Effect */
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.error-title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.error-text {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+/* =========================================
+   4. LIQUID GLASS BUTTON
+   ========================================= */
+.glass-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 32px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 10px 20px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 
+        0 15px 30px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.glass-btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* =========================================
+   5. RESPONSIVE TWEAKS
+   ========================================= */
+@media (max-width: 480px) {
+    .glass-card {
+        padding: 40px 24px;
+        border-radius: 32px;
+    }
+    .blob { filter: blur(60px); }
+}
