@@ -7,7 +7,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var backdrop = document.querySelector('.radial-backdrop');
     var menu = document.querySelector('.radial-menu');
 
-    if (!container || !orb || typeof gsap === 'undefined') return;
+    if (!container || !orb || typeof gsap === 'undefined') {
+        console.error('Radial menu: missing elements or GSAP');
+        return;
+    }
 
     var isOpen = false;
 
@@ -25,18 +28,26 @@ document.addEventListener('DOMContentLoaded', function() {
         gsap.to(iconOpen, { rotation: 180, opacity: 0, scale: 0.5, duration: 0.3, ease: 'back.in(2)' });
         gsap.to(iconClose, { rotation: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', delay: 0.1 });
 
-        // Perfect circle math
+        // Calculate perfect circle positions
         var R = window.innerWidth < 768 ? 100 : 130;
         var n = items.length;
+        var angleStep = 360 / n;
 
         items.forEach(function(item, i) {
-            var angle = (-90 + (360 / n) * i) * Math.PI / 180;
-            var x = Math.cos(angle) * R;
-            var y = Math.sin(angle) * R;
+            // Start at -90 degrees (top) and go clockwise
+            var angleDeg = -90 + (angleStep * i);
+            var angleRad = angleDeg * (Math.PI / 180);
+            var x = Math.cos(angleRad) * R;
+            var y = Math.sin(angleRad) * R;
 
-            // Animate from exact center (0,0) outward
+            // Animate from center (0,0) to calculated position
             gsap.fromTo(item,
-                { x: 0, y: 0, scale: 0.2, opacity: 0 },
+                {
+                    x: 0,
+                    y: 0,
+                    scale: 0.2,
+                    opacity: 0
+                },
                 {
                     x: x,
                     y: y,
@@ -44,7 +55,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     opacity: 1,
                     duration: 0.7,
                     delay: i * 0.04,
-                    ease: 'elastic.out(1, 0.5)'
+                    ease: 'elastic.out(1, 0.5)',
+                    force3D: true
                 }
             );
         });
@@ -67,7 +79,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 opacity: 0,
                 duration: 0.4,
                 delay: (items.length - i) * 0.02,
-                ease: 'back.in(2)'
+                ease: 'back.in(2)',
+                force3D: true
             });
         });
     }
@@ -84,7 +97,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 opacity: 0,
                 duration: 0.3,
                 ease: 'power2.in',
-                onComplete: function() { window.location.href = href; }
+                onComplete: function() {
+                    window.location.href = href;
+                }
             });
         });
     });
@@ -93,6 +108,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.key === 'Escape' && isOpen) closeMenu();
     });
 
-    // Idle float
+    // Idle float animation
     gsap.to(container, { y: -6, duration: 2, ease: 'sine.inOut', repeat: -1, yoyo: true });
 });
