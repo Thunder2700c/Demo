@@ -1249,3 +1249,250 @@ textarea:focus {
         scroll-behavior: auto !important;
     }
    }
+
+/* =========================================
+   14. SERVICES SECTION
+   ========================================= */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-bottom: 48px;
+}
+
+.service-card {
+    padding: 40px 32px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card.featured {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), rgba(59, 130, 246, 0.05));
+    border: 2px solid rgba(124, 58, 237, 0.2);
+    transform: scale(1.03);
+}
+
+.service-card.featured:hover {
+    transform: scale(1.03) translateY(-8px);
+}
+
+.featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--text-accent), #4f46e5);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.large-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 24px;
+    color: var(--text-accent);
+}
+
+.large-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.service-title {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.service-price {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.service-price span {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-accent);
+    display: block;
+    margin-top: 4px;
+}
+
+.service-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 32px;
+}
+
+.service-features li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    position: relative;
+    padding-left: 24px;
+}
+
+.service-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--text-accent);
+    font-weight: 700;
+}
+
+.service-features li:last-child {
+    border-bottom: none;
+}
+
+.services-note {
+    text-align: center;
+    padding: 24px;
+    background-color: var(--surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--neu-shadow-sm);
+    color: var(--text-secondary);
+}
+
+.services-note .text-link {
+    font-weight: 700;
+}
+
+/* =========================================
+   15. FLOATING NOW PLAYING WIDGET
+   ========================================= */
+.now-playing {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px 12px 12px;
+    background-color: var(--surface);
+    border-radius: var(--radius-full);
+    box-shadow: var(--neu-shadow-out);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    max-width: 340px;
+    transition: transform 0.5s var(--ease-spring), opacity 0.4s ease;
+}
+
+.now-playing.hidden {
+    transform: translateY(120px) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.now-playing-art {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.now-playing-art img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: var(--neu-shadow-sm);
+}
+
+.np-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--text-accent);
+    opacity: 0;
+    animation: np-pulse 2s ease-out infinite;
+}
+
+@keyframes np-pulse {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+
+.now-playing-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.np-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-accent);
+}
+
+.np-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.np-progress {
+    width: 100%;
+    height: 3px;
+    background-color: var(--shadow-dark);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.np-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--text-accent), #4f46e5);
+    border-radius: 2px;
+    transition: width 0.1s linear;
+}
+
+#np-toggle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+#np-toggle svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================
+   16. RESPONSIVE ADDITIONS
+   ========================================= */
+@media (max-width: 768px) {
+    .service-card.featured {
+        transform: scale(1);
+    }
+    
+    .service-card.featured:hover {
+        transform: translateY(-8px);
+    }
+
+    .now-playing {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+    }
+}
