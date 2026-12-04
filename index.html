@@ -3,35 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Singh Studio Records - Premium Karan Aujla edits, slowed + reverb, and lyrical videos. Your Voice, My Beats.">
-    <meta name="keywords" content="Singh Studio Records, Karan Aujla, slowed reverb, lyrical edits, music production">
-    <meta name="author" content="Singh Studio Records">
-    <meta property="og:title" content="Singh Studio Records | RECORD • MIX • MASTER">
-    <meta property="og:description" content="Premium Music Edits & Visuals. Your Voice, My Beats.">
-    <meta property="og:type" content="website">
-    
+    <meta name="description" content="Singh Studio Records - Premium Karan Aujla edits, slowed + reverb, and lyrical videos.">
     <title>Singh Studio Records | RECORD • MIX • MASTER</title>
-    
-    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-    
-    <!-- Custom Styles -->
     <link rel="stylesheet" href="css/styles.css">
-    
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
 
-    <!-- ========================================== -->
-    <!-- LAYER 1: CUSTOM CURSOR & AURORA            -->
-    <!-- ========================================== -->
     <div id="custom-cursor" class="cursor-dot"></div>
     <div id="custom-cursor-follower" class="cursor-follower"></div>
 
@@ -41,313 +23,137 @@
         <div class="aurora-blob blob-3"></div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- LAYER 2: LOADING SCREEN                    -->
-    <!-- ========================================== -->
     <div id="loader">
         <div class="loader-content">
-            <div class="loader-wave">
-                <span></span><span></span><span></span><span></span><span></span>
-            </div>
+            <div class="loader-wave"><span></span><span></span><span></span><span></span><span></span></div>
             <p class="loader-text">SINGH STUDIO RECORDS</p>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- LAYER 3: NAVIGATION                        -->
-    <!-- ========================================== -->
     <header id="main-nav">
         <div class="nav-container">
             <a href="index.html" class="nav-brand">
-                <img src="assets/profile.jpg" alt="Singh Studio Records Logo" class="brand-img" onerror="this.src='https://via.placeholder.com/48x48/000000/FFFFFF?text=SS'">
+                <img src="assets/profile.jpg" alt="Logo" class="brand-img" onerror="this.src='https://via.placeholder.com/48x48/000000/FFFFFF?text=SS'">
                 <span class="brand-text">SINGH STUDIO RECORDS</span>
             </a>
-            
             <nav class="nav-links" id="nav-links">
                 <a href="index.html" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="library.html" class="nav-link">Library</a>
                 <a href="videos.html" class="nav-link">Videos</a>
+                <a href="instagram.html" class="nav-link">Instagram</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </nav>
-
             <button id="mobile-menu-btn" class="neu-btn-icon" aria-label="Toggle mobile menu">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
             </button>
         </div>
     </header>
 
-    <!-- ========================================== -->
-    <!-- LAYER 4: HERO SECTION                      -->
-    <!-- ========================================== -->
     <section id="home" class="hero-section">
         <div class="container hero-container">
             <div class="hero-content">
                 <span class="hero-tagline reveal-text">RECORD • MIX • MASTER</span>
                 <h1 class="hero-title reveal-text">Welcome to <br><span class="text-gradient">Singh Studio Records</span></h1>
                 <p class="hero-subtitle reveal-text">Your Voice, My Beats. Premium Karan Aujla Edits & Lyrical Visuals.</p>
-                
                 <div class="hero-cta reveal-text">
                     <a href="https://youtube.com/@singh_studio2601" target="_blank" rel="noopener noreferrer" class="neu-btn primary-btn">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        YouTube Channel
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        YouTube
                     </a>
                     <a href="https://www.instagram.com/singh_studio2601/" target="_blank" rel="noopener noreferrer" class="neu-btn secondary-btn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                         Instagram
                     </a>
                     <a href="https://wa.me/918054186763?text=Hi!%20I%20love%20your%20beats%20and%20music!" target="_blank" rel="noopener noreferrer" class="neu-btn accent-btn">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                         WhatsApp
                     </a>
                 </div>
             </div>
             <div class="hero-visual reveal-image">
                 <div class="profile-frame neu-card">
-                    <img src="assets/profile.jpg" alt="Singh Studio Records Owner" class="profile-img" onerror="this.src='https://via.placeholder.com/400x400/000000/FFFFFF?text=Profile+Image'">
+                    <img src="assets/profile.jpg" alt="Profile" class="profile-img" onerror="this.src='https://via.placeholder.com/400x400/000000/FFFFFF?text=Profile'">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- LAYER 5: ABOUT THE OWNER                   -->
-    <!-- ========================================== -->
     <section id="about" class="section-padding">
         <div class="container about-container">
             <div class="about-visual reveal-image">
                 <div class="neu-card about-img-wrapper">
-                    <img src="assets/about.jpg" alt="Music Production Setup" class="about-img" onerror="this.src='https://via.placeholder.com/500x600/000000/FFFFFF?text=Studio+Vibe'">
+                    <img src="assets/about.jpg" alt="Studio" class="about-img" onerror="this.src='https://via.placeholder.com/500x600/000000/FFFFFF?text=Studio'">
                 </div>
             </div>
             <div class="about-content reveal-text">
                 <span class="section-tag">The Producer</span>
                 <h2 class="section-title">Crafting Sound, <br>Sharing the Vibe.</h2>
-                <p class="about-text">
-                    Welcome to Singh Studio Records. I am a passionate music producer and editor. This is my personal space to share premium Karan Aujla edits, slowed + reverb tracks, and lyrical visualizers with the world.
-                </p>
-                <p class="about-text">
-                    Everything you hear and see here is crafted with love. Whether you're here to listen, vibe, or collaborate, I'm glad you stopped by. Turn the volume up and enjoy the edits.
-                </p>
+                <p class="about-text">Welcome to Singh Studio Records. I am a passionate music producer and editor. This is my personal space to share premium Karan Aujla edits, slowed + reverb tracks, and lyrical visualizers with the world.</p>
+                <p class="about-text">Everything you hear and see here is crafted with love. Turn the volume up and enjoy the edits.</p>
                 <div class="about-stats">
-                    <div class="stat-item neu-card-inset">
-                        <span class="stat-number">100+</span>
-                        <span class="stat-label">Edits Uploaded</span>
-                    </div>
-                    <div class="stat-item neu-card-inset">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Free to Listen</span>
-                    </div>
+                    <div class="stat-item neu-card-inset"><span class="stat-number">100+</span><span class="stat-label">Edits Uploaded</span></div>
+                    <div class="stat-item neu-card-inset"><span class="stat-number">100%</span><span class="stat-label">Free to Listen</span></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- LAYER 6: FEATURED BEATS & VISUALIZER       -->
-    <!-- ========================================== -->
-    <section id="beats" class="section-padding bg-offset">
+    <!-- NEW: EXPLORE HUB SECTION -->
+    <section class="section-padding bg-offset">
         <div class="container">
             <div class="section-header reveal-text">
-                <span class="section-tag">Listen Now</span>
-                <h2 class="section-title">Featured Tracks</h2>
-                <p class="section-subtitle">Experience the audio-reactive visualizer. Press play to feel the beat.</p>
+                <span class="section-tag">Explore</span>
+                <h2 class="section-title">Dive Deeper</h2>
+                <p class="section-subtitle">Choose your experience. Listen, watch, or connect.</p>
             </div>
 
-            <!-- Audio Visualizer Canvas -->
-            <div class="visualizer-container neu-card-inset reveal-image">
-                <canvas id="audio-visualizer"></canvas>
-                <div id="visualizer-fallback" class="visualizer-fallback">
-                    <p>Audio visualization requires user interaction. Press play to begin.</p>
-                </div>
-            </div>
-
-            <!-- Custom Music Player -->
-            <div class="music-player neu-card reveal-text">
-                <div class="player-info">
-                    <img src="https://via.placeholder.com/64x64/000000/FFFFFF?text=Beat" alt="Current Track Art" class="track-art" id="current-track-art">
-                    <div class="track-details">
-                        <h3 class="track-title" id="current-track-title">Select a Track</h3>
-                        <p class="track-artist" id="current-track-artist">Singh Studio Records</p>
+            <div class="hub-grid">
+                <a href="library.html" class="hub-card neu-card reveal-image">
+                    <div class="hub-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                     </div>
-                </div>
-
-                <div class="player-controls">
-                    <button class="neu-btn-icon control-btn" id="prev-btn" aria-label="Previous track">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
-                    </button>
-                    <button class="neu-btn primary-btn play-btn" id="play-pause-btn" aria-label="Play or pause">
-                        <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                        <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                    </button>
-                    <button class="neu-btn-icon control-btn" id="next-btn" aria-label="Next track">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
-                    </button>
-                </div>
-
-                <div class="player-progress">
-                    <span class="time" id="current-time">0:00</span>
-                    <input type="range" id="progress-bar" class="neu-slider" min="0" max="100" value="0" step="0.1">
-                    <span class="time" id="duration">0:00</span>
-                </div>
-
-                <div class="player-volume">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                    <input type="range" id="volume-slider" class="neu-slider" min="0" max="1" value="0.8" step="0.01">
-                </div>
-            </div>
-
-            <!-- Featured Track List (Preview) -->
-            <div class="track-list reveal-text">
-                <div class="track-item neu-card" 
-                     data-src="assets/beats/2hollis%20-%20poster%20boy%20(slowed%20%2B%20reverb)%20lyrics%20-%20HyperTunes%20(youtube).mp3" 
-                     data-title="Poster Boy (Slowed + Reverb)" 
-                     data-artist="Karan Aujla Edit">
-                    <span class="track-number">01</span>
-                    <div class="track-info">
-                        <span class="track-name">Poster Boy (Slowed + Reverb)</span>
-                        <span class="track-genre">Lyrical Edit</span>
-                    </div>
-                    <span class="track-duration">—</span>
-                    <button class="neu-btn-icon play-track-btn" aria-label="Play">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    </button>
-                </div>
-
-                <div class="track-item neu-card" 
-                     data-src="assets/beats/music.mp3" 
-                     data-title="Softly (Slowed + Reverb)" 
-                     data-artist="Karan Aujla Edit">
-                    <span class="track-number">02</span>
-                    <div class="track-info">
-                        <span class="track-name">Softly (Slowed + Reverb)</span>
-                        <span class="track-genre">Lyrical Edit</span>
-                    </div>
-                    <span class="track-duration">—</span>
-                    <button class="neu-btn-icon play-track-btn" aria-label="Play">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Drive traffic to sub-page -->
-            <div class="center-cta reveal-text" style="margin-top: 48px;">
-                <a href="library.html" class="neu-btn secondary-btn">
-                    Explore Full Music Library →
+                    <h3>Music Library</h3>
+                    <p>Browse the full catalog of slowed + reverb edits and lyrical tracks.</p>
+                    <span class="hub-arrow">Listen Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                 </a>
-            </div>
 
-            <!-- Hidden Audio Element for Web Audio API -->
-            <audio id="main-audio" crossorigin="anonymous"></audio>
-        </div>
-    </section>
+                <a href="videos.html" class="hub-card neu-card reveal-image">
+                    <div class="hub-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                    </div>
+                    <h3>Video Archive</h3>
+                    <p>Watch official lyrical videos, visual edits, and studio sessions.</p>
+                    <span class="hub-arrow">Watch Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </a>
 
-    <!-- ========================================== -->
-    <!-- LAYER 7: FEATURED YOUTUBE VIDEOS           -->
-    <!-- ========================================== -->
-    <section id="videos" class="section-padding">
-        <div class="container">
-            <div class="section-header reveal-text">
-                <span class="section-tag">Visuals</span>
-                <h2 class="section-title">Latest from YouTube</h2>
-                <p class="section-subtitle">Watch our latest lyrical edits and slowed + reverb visuals.</p>
-            </div>
-            
-            <div class="video-grid">
-                <!-- Video 1 -->
-                <div class="video-item neu-card reveal-image">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/THByIyKaaQE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                <a href="instagram.html" class="hub-card neu-card reveal-image">
+                    <div class="hub-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                     </div>
-                    <div class="video-info">
-                        <h3>Featured Lyrical Edit 01</h3>
-                        <a href="https://youtu.be/THByIyKaaQE" target="_blank" class="text-link">Watch on YouTube →</a>
-                    </div>
-                </div>
-                <!-- Video 2 -->
-                <div class="video-item neu-card reveal-image">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/Ia2bWa991Ks" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-                    </div>
-                    <div class="video-info">
-                        <h3>Featured Lyrical Edit 02</h3>
-                        <a href="https://youtu.be/Ia2bWa991Ks" target="_blank" class="text-link">Watch on YouTube →</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="center-cta reveal-text">
-                <a href="videos.html" class="neu-btn secondary-btn">
-                    View Full Video Archive →
+                    <h3>Instagram</h3>
+                    <p>Behind the scenes, daily updates, and short-form reels.</p>
+                    <span class="hub-arrow">Follow Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- LAYER 8: FEATURED INSTAGRAM                -->
-    <!-- ========================================== -->
-    <section id="instagram" class="section-padding bg-offset">
-        <div class="container">
-            <div class="section-header reveal-text">
-                <span class="section-tag">Community</span>
-                <h2 class="section-title">Follow the Journey</h2>
-                <p class="section-subtitle">Behind the scenes, studio updates, and daily inspiration.</p>
-            </div>
-
-            <div class="instagram-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); max-width: 600px; margin: 0 auto;">
-                <!-- Reel 1 -->
-                <a href="https://www.instagram.com/reel/DfepyOfPM4m/" target="_blank" rel="noopener noreferrer" class="ig-item neu-card reveal-image">
-                    <img src="assets/instagram/reel1.jpg" alt="Instagram Reel 1" onerror="this.src='https://via.placeholder.com/300x300/000000/FFFFFF?text=Reel+1'">
-                    <div class="ig-overlay">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                    </div>
-                </a>
-                <!-- Reel 2 -->
-                <a href="https://www.instagram.com/reel/DfewtW6PkE0/" target="_blank" rel="noopener noreferrer" class="ig-item neu-card reveal-image">
-                    <img src="assets/instagram/reel2.jpg" alt="Instagram Reel 2" onerror="this.src='https://via.placeholder.com/300x300/000000/FFFFFF?text=Reel+2'">
-                    <div class="ig-overlay">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                    </div>
-                </a>
-            </div>
-
-            <div class="center-cta reveal-text">
-                <a href="https://www.instagram.com/singh_studio2601/" target="_blank" rel="noopener noreferrer" class="neu-btn secondary-btn">
-                    Follow @singh_studio2601 →
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- LAYER 9: CONTACT & FEEDBACK                -->
-    <!-- ========================================== -->
     <section id="contact" class="section-padding">
         <div class="container contact-container">
-            
             <div class="contact-info reveal-text">
                 <span class="section-tag">Get in Touch</span>
-                <h2 class="section-title">Let's Connect <br>and Create.</h2>
-                <p class="contact-text">Got a question, want to collaborate, or just want to say what's up? Reach out directly via WhatsApp.</p>
-                
-                <a href="https://wa.me/918054186763?text=Hi!%20I%20love%20your%20beats%20and%20music!" target="_blank" rel="noopener noreferrer" class="neu-btn accent-btn large-btn">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                    Chat on WhatsApp: +91 8054186763
-                </a>
-
+                <h2 class="section-title">Let's Connect.</h2>
+                <p class="contact-text">Got a question or want to collaborate? Reach out directly via WhatsApp.</p>
+                <a href="https://wa.me/918054186763?text=Hi!%20I%20love%20your%20beats!" target="_blank" rel="noopener noreferrer" class="neu-btn accent-btn large-btn">Chat on WhatsApp</a>
                 <div class="visitor-counter neu-card-inset">
                     <span class="counter-label">Website Visitors:</span>
                     <span id="visitor-count" class="counter-number">Loading...</span>
                 </div>
             </div>
-
             <div class="feedback-form-wrapper neu-card reveal-image">
                 <h3 class="form-title">Website Feedback</h3>
-                <p class="form-subtitle">Help me improve the studio experience. Your feedback is anonymous and appreciated.</p>
-                
+                <p class="form-subtitle">Help me improve the studio experience.</p>
                 <form id="feedback-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
                     <div class="form-group">
                         <label for="rating">Rating</label>
@@ -359,123 +165,59 @@
                             <input type="radio" id="star1" name="rating" value="1"/><label for="star1">★</label>
                         </div>
                     </div>
-                    
                     <div class="form-group">
                         <label for="feedback-message">Your Thoughts</label>
-                        <textarea id="feedback-message" name="message" rows="4" placeholder="What did you like? What can be improved?" required></textarea>
+                        <textarea id="feedback-message" name="message" rows="4" placeholder="What did you like?" required></textarea>
                     </div>
-
                     <input type="text" name="_gotcha" style="display:none">
-
                     <button type="submit" class="neu-btn primary-btn full-width" id="submit-btn">
                         <span class="btn-text">Submit Feedback</span>
                         <span class="btn-loading hidden">Sending...</span>
                     </button>
-                    
                     <p id="form-status" class="form-status"></p>
                 </form>
             </div>
         </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- LAYER 10: FOOTER                           -->
-    <!-- ========================================== -->
     <footer id="main-footer">
         <div class="container footer-container">
             <div class="footer-brand">
-                <img src="assets/profile.jpg" alt="Singh Studio Records" class="footer-logo" onerror="this.src='https://via.placeholder.com/40x40/000000/FFFFFF?text=SS'">
-                <div>
-                    <h4 class="footer-title">SINGH STUDIO RECORDS</h4>
-                    <p class="footer-slogan">RECORD • MIX • MASTER</p>
-                </div>
+                <img src="assets/profile.jpg" alt="Logo" class="footer-logo" onerror="this.src='https://via.placeholder.com/40x40/000000/FFFFFF?text=SS'">
+                <div><h4 class="footer-title">SINGH STUDIO RECORDS</h4><p class="footer-slogan">RECORD • MIX • MASTER</p></div>
             </div>
-            
             <div class="footer-links">
                 <a href="index.html">Home</a>
                 <a href="library.html">Library</a>
                 <a href="videos.html">Videos</a>
+                <a href="instagram.html">Instagram</a>
                 <a href="legal.html">Legal</a>
             </div>
-
             <div class="footer-social">
-                <a href="https://youtube.com/@singh_studio2601" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                </a>
-                <a href="https://www.instagram.com/singh_studio2601/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                </a>
-                <a href="https://wa.me/918054186763" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                </a>
+                <a href="https://youtube.com/@singh_studio2601" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                <a href="https://www.instagram.com/singh_studio2601/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                <a href="https://wa.me/918054186763" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; <span id="current-year"></span> Singh Studio Records. All rights reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>&copy; <span id="current-year"></span> Singh Studio Records. All rights reserved.</p></div>
     </footer>
 
-    <!-- ========================================== -->
-    <!-- FLOATING DOCK NAVIGATION                   -->
-    <!-- ========================================== -->
+    <!-- COOKIE BANNER -->
+    <div id="cookie-banner" class="cookie-banner">
+        <p>We use local storage to enhance your experience. No tracking cookies.</p>
+        <button id="accept-cookies" class="neu-btn primary-btn">Accept</button>
+    </div>
+
+    <!-- DOCK -->
     <nav id="bottom-dock" aria-label="Mobile navigation">
-        <a href="index.html" class="dock-btn active" data-target="home" aria-label="Home">
-            <span class="dock-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>
-                </svg>
-            </span>
-        </a>
-        <a href="library.html" class="dock-btn" data-target="library" aria-label="Library">
-            <span class="dock-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18V5l12-2v13"/>
-                    <circle cx="6" cy="18" r="3"/>
-                    <circle cx="18" cy="16" r="3"/>
-                </svg>
-            </span>
-        </a>
-        <a href="videos.html" class="dock-btn" data-target="videos" aria-label="Videos">
-            <span class="dock-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polygon points="10 8 16 12 10 16 10 8"/>
-                </svg>
-            </span>
-        </a>
-        <a href="#contact" class="dock-btn dock-profile" data-target="contact" aria-label="Contact">
-            <span class="dock-icon-wrap">
-                <img src="assets/profile.jpg" alt="Profile" onerror="this.src='https://via.placeholder.com/40x40/000000/FFFFFF?text=SS'">
-            </span>
-        </a>
+        <a href="index.html" class="dock-btn active" data-target="home"><span class="dock-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg></span></a>
+        <a href="library.html" class="dock-btn" data-target="library"><span class="dock-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span></a>
+        <a href="videos.html" class="dock-btn" data-target="videos"><span class="dock-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></span></a>
+        <a href="instagram.html" class="dock-btn" data-target="instagram"><span class="dock-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span></a>
+        <a href="#contact" class="dock-btn dock-profile" data-target="contact"><span class="dock-icon-wrap"><img src="assets/profile.jpg" alt="Profile" onerror="this.src='https://via.placeholder.com/40x40/000000/FFFFFF?text=SS'"></span></a>
     </nav>
 
-    <!-- ========================================== -->
-    <!-- FLOATING NOW PLAYING WIDGET                -->
-    <!-- ========================================== -->
-    <aside id="now-playing" class="now-playing hidden" aria-label="Now playing">
-        <div class="now-playing-art">
-            <img id="np-art" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%237c3aed'/><text x='50%25' y='55%25' font-size='32' text-anchor='middle' fill='white' font-family='Arial'>♪</text></svg>" alt="Track art">
-            <div class="np-pulse"></div>
-        </div>
-        <div class="now-playing-info">
-            <span class="np-label">Now Playing</span>
-            <h4 class="np-title" id="np-title">—</h4>
-            <div class="np-progress">
-                <div class="np-progress-fill" id="np-progress-fill"></div>
-            </div>
-        </div>
-        <button id="np-toggle" class="neu-btn-icon" aria-label="Pause">
-            <svg id="np-play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <svg id="np-pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-        </button>
-    </aside>
-
-    <!-- Custom JavaScript -->
     <script src="js/ui-interactions.js" defer></script>
-    <script src="js/audio-engine.js" defer></script>
-    <script src="js/visualizer.js" defer></script>
     <script src="js/analytics.js" defer></script>
-    <script src="js/now-playing.js" defer></script>
 </body>
-    </html>
+</html>
