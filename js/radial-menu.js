@@ -1,138 +1,116 @@
 /**
- * LIQUID GLASS RADIAL MENU
- * File: js/radial-menu.js
- * Interaction: Hold to open, drag to select, release to navigate.
+ * LIQUID GLASS RADIAL MENU v3 (TAP INTERACTION)
+ * Tap Orb -> Open Wheel
+ * Tap Item -> Navigate
+ * Tap X or Backdrop -> Close
  */
-
 document.addEventListener('DOMContentLoaded', () => {
-    const trigger = document.getElementById('radial-trigger');
-    const menu = document.getElementById('radial-menu');
-    const progressRing = document.querySelector('.radial-progress-ring circle');
+    const container = document.querySelector('.radial-container');
+    const orb = document.getElementById('radial-trigger');
+    const iconOpen = document.querySelector('.icon-open');
+    const iconClose = document.querySelector('.icon-close');
     const items = document.querySelectorAll('.radial-item');
-    
-    if (!trigger || !menu) return;
+    const backdrop = document.querySelector('.radial-backdrop');
+    const menu = document.querySelector('.radial-menu');
 
-    let isHolding = false;
-    let holdTimer = null;
-    let progress = 0;
-    let progressInterval = null;
-    let activeItem = null;
-    const holdDuration = 400; // ms to hold before opening (PUBG style)
-    const radius = 110; // Distance of items from center
+    if (!container || !orb || typeof gsap === 'undefined') return;
 
-    // --- 1. HOLD LOGIC (PUBG Style) ---
-    function startHold(e) {
-        e.preventDefault(); // Prevent context menu on mobile
-        isHolding = true;
-        progress = 0;
-        
-        // Animate the ring filling up
-        progressInterval = setInterval(() => {
-            progress += 10;
-            const offset = 238 - (238 * (progress / 100));
-            if (progressRing) progressRing.style.strokeDashoffset = offset;
+    let isOpen = false;
 
-            if (progress >= 100) {
-                clearInterval(progressInterval);
-                openMenu();
-            }
-        }, holdDuration / 10);
-    }
-
-    function endHold(e) {
-        isHolding = false;
-        clearInterval(progressInterval);
-        
-        if (progress < 100) {
-            // Released too early, reset ring
-            if (progressRing) progressRing.style.strokeDashoffset = 238;
-            progress = 0;
-        } else {
-            // Menu is open, check if we are over an item
-            if (activeItem) {
-                window.location.href = activeItem.href;
-            }
+    // --- Toggle Function ---
+    function toggleMenu() {
+        if (isOpen) {
             closeMenu();
+        } else {
+            openMenu();
         }
     }
 
-    // --- 2. OPEN/CLOSE LOGIC ---
+    // --- Open Animation ---
     function openMenu() {
+        isOpen = true;
         menu.classList.add('active');
-        trigger.style.transform = 'scale(0.9)';
+        if (backdrop) backdrop.classList.add('show');
+
+        // Icon Swap (Compass spins out, X spins in)
+        gsap.to(iconOpen, { rotation: 180, opacity: 0, scale: 0.5, duration: 0.3, ease: 'back.in(2)' });
+        gsap.to(iconClose, { rotation: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', delay: 0.1 });
+
+        // Explode Items Outward
+        const R = window.innerWidth < 768 ? 95 : 125; // Radius
+        const n = items.length;
         
-        // Explode items outward in a circle
-        items.forEach((item, index) => {
-            const angle = (360 / items.length) * index - 90; // -90 to start at top
-            const rad = (angle * Math.PI) / 180;
-            const x = Math.cos(rad) * radius;
-            const y = Math.sin(rad) * radius;
+        items.forEach((item, i) => {
+            const angle = (-90 + (360 / n) * i) * Math.PI / 180;
+            const x = Math.cos(angle) * R;
+            const y = Math.sin(angle) * R;
             
-            item.style.transform = `translate(${x}px, ${y}px) scale(1)`;
-            item.style.opacity = '1';
-            item.dataset.x = x;
-            item.dataset.y = y;
+            gsap.fromTo(item,
+                { x: 0, y: 0, scale: 0.2, opacity: 0, rotation: -45 },
+                {
+                    x, y, scale: 1, opacity: 1, rotation: 0,
+                    duration: 0.6,
+                    delay: i * 0.04, // Stagger effect
+                    ease: 'elastic.out(1, 0.6)'
+                }
+            );
         });
     }
 
+    // --- Close Animation ---
     function closeMenu() {
+        if (!isOpen) return;
+        isOpen = false;
         menu.classList.remove('active');
-        trigger.style.transform = 'scale(1)';
-        if (progressRing) progressRing.style.strokeDashoffset = 238;
-        
-        items.forEach(item => {
-            item.style.transform = 'translate(0, 0) scale(0.5)';
-            item.style.opacity = '0';
-            item.classList.remove('highlighted');
+        if (backdrop) backdrop.classList.remove('show');
+
+        // Icon Swap Back
+        gsap.to(iconClose, { rotation: -180, opacity: 0, scale: 0.5, duration: 0.3, ease: 'back.in(2)' });
+        gsap.to(iconOpen, { rotation: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', delay: 0.08 });
+
+        // Collapse Items Inward
+        items.forEach((item, i) => {
+            gsap.to(item, {
+                x: 0, y: 0, scale: 0.2, opacity: 0, rotation: 45,
+                duration: 0.35,
+                delay: (items.length - i) * 0.02, // Reverse stagger
+                ease: 'back.in(2)'
+            });
         });
-        activeItem = null;
     }
 
-    // --- 3. DRAG & SELECT LOGIC (GTA 5 Style) ---
-    function handleMove(clientX, clientY) {
-        if (!menu.classList.contains('active')) return;
-
-        const triggerRect = trigger.getBoundingClientRect();
-        const centerX = triggerRect.left + triggerRect.width / 2;
-        const centerY = triggerRect.top + triggerRect.height / 2;
-
-        const dx = clientX - centerX;
-        const dy = clientY - centerY;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        // If finger/mouse is far away, deselect
-        if (distance > radius + 40) {
-            if (activeItem) activeItem.classList.remove('highlighted');
-            activeItem = null;
-            return;
-        }
-
-        // Calculate angle and find closest item
-        let angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-        if (angle < 0) angle += 360;
-
-        const itemAngle = 360 / items.length;
-        const closestIndex = Math.round(angle / itemAngle) % items.length;
-        const newItem = items[closestIndex];
-
-        if (activeItem !== newItem) {
-            if (activeItem) activeItem.classList.remove('highlighted');
-            newItem.classList.add('highlighted');
-            activeItem = newItem;
-        }
+    // --- Event Listeners ---
+    orb.addEventListener('click', toggleMenu);
+    
+    if (backdrop) {
+        backdrop.addEventListener('click', closeMenu);
     }
 
-    // --- 4. EVENT LISTENERS (Mouse & Touch) ---
-    trigger.addEventListener('mousedown', startHold);
-    trigger.addEventListener('touchstart', startHold, { passive: false });
+    // Item Clicks (Navigate)
+    items.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault(); // Stop default link jump
+            
+            const href = item.dataset.href;
+            
+            // Launch animation before navigating
+            gsap.to(item, {
+                scale: 1.5,
+                opacity: 0,
+                duration: 0.3,
+                ease: 'power2.in',
+                onComplete: () => {
+                    window.location.href = href;
+                }
+            });
+        });
+    });
 
-    window.addEventListener('mouseup', endHold);
-    window.addEventListener('touchend', endHold);
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) closeMenu();
+    });
 
-    window.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
-    window.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 0) {
-            handleMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
-    }, { passive: false });
+    // Idle floating animation for the orb
+    gsap.to(container, { y: -6, duration: 2, ease: 'sine.inOut', repeat: -1, yoyo: true });
 });
