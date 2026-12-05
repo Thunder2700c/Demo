@@ -1,11 +1,10 @@
 document.addEventListener('DOMContentLoaded', function() {
-    var container = document.querySelector('.radial-container');
     var orb = document.getElementById('radial-trigger');
     var items = document.querySelectorAll('.radial-item');
     var backdrop = document.querySelector('.radial-backdrop');
     var menu = document.querySelector('.radial-menu');
 
-    if (!container || !orb || typeof gsap === 'undefined') return;
+    if (!orb || typeof gsap === 'undefined') return;
 
     var isOpen = false;
 
@@ -16,18 +15,25 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function openMenu() {
         isOpen = true;
+        
+        // Position menu at sticker location
+        var rect = orb.getBoundingClientRect();
+        var centerX = rect.left + rect.width / 2;
+        var centerY = rect.top + rect.height / 2;
+        
+        menu.style.left = centerX + 'px';
+        menu.style.top = centerY + 'px';
         menu.classList.add('active');
+        
         if (backdrop) backdrop.classList.add('show');
 
         // Spin the sticker
         gsap.to(orb, { rotation: 180, duration: 0.6, ease: 'back.out(2)' });
 
-        // Bigger radius since it's in the center of the screen
-        var R = 180; 
+        var R = 120;
         var n = items.length;
         var angleStep = 360 / n;
 
-        // Clear old transforms
         gsap.set(items, { clearProps: "all" });
 
         items.forEach(function(item, i) {
@@ -57,7 +63,6 @@ document.addEventListener('DOMContentLoaded', function() {
         menu.classList.remove('active');
         if (backdrop) backdrop.classList.remove('show');
 
-        // Un-spin the sticker
         gsap.to(orb, { rotation: 0, duration: 0.6, ease: 'back.out(2)' });
 
         items.forEach(function(item, i) {
@@ -95,6 +100,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.key === 'Escape' && isOpen) closeMenu();
     });
 
-    // Idle float animation for the sticker
-    gsap.to(container, { y: -10, duration: 2.5, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    // Idle float
+    gsap.to(orb, { y: -5, duration: 2, ease: 'sine.inOut', repeat: -1, yoyo: true });
 });
