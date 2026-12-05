@@ -1,9 +1,9 @@
 /* =========================================
-   RADIAL MENU v7 (CENTERED STICKER)
+   RADIAL MENU - STICKER CENTERED
    ========================================= */
 .radial-container {
     position: fixed;
-    top: 65%; /* Moved lower from 50% */
+    top: 75%;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 9999;
@@ -14,7 +14,7 @@
     touch-action: manipulation;
 }
 
-/* The Sticker Button */
+/* The Sticker Button - NO WHITE BACKGROUND */
 .radial-trigger {
     position: relative;
     width: 120px;
@@ -44,12 +44,14 @@
     /* Purple glow around the sticker */
     filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.8));
     pointer-events: none;
+    /* Remove any white background from the image itself */
+    mix-blend-mode: normal;
 }
 
 /* Menu container - exactly at sticker center */
 .radial-menu {
     position: absolute;
-    top: 60px; /* Half of 120px */
+    top: 60px;
     left: 60px;
     width: 0;
     height: 0;
@@ -64,7 +66,7 @@
 /* Items */
 .radial-item {
     position: absolute;
-    top: -30px; /* Half of 60px */
+    top: -30px;
     left: -30px;
     width: 60px;
     height: 60px;
