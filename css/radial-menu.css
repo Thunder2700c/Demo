@@ -1,11 +1,12 @@
-/* Sticker positioned at bottom-right of card */
-.sticker-position {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
+/* Sticker Wrapper - Fixed position, 75% from top, centered */
+.sticker-wrapper {
+    position: fixed !important;
+    top: 75% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
     width: 100px;
     height: 100px;
-    z-index: 2;
+    z-index: 9999;
 }
 
 #radial-trigger {
@@ -36,14 +37,14 @@
     filter: drop-shadow(0 0 15px rgba(124, 58, 237, 0.6));
 }
 
-/* Radial menu container - positioned at sticker center */
+/* Radial menu container */
 .radial-menu {
     position: fixed;
     top: 0;
     left: 0;
     width: 0;
     height: 0;
-    z-index: 9999;
+    z-index: 9998;
     pointer-events: none;
 }
 
@@ -92,7 +93,7 @@
     -webkit-backdrop-filter: blur(8px);
     opacity: 0;
     pointer-events: none;
-    z-index: 9998;
+    z-index: 9997;
     transition: opacity 0.3s ease;
 }
 
