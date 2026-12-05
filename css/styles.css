@@ -1853,67 +1853,99 @@ textarea:focus {
 }
 
 /* =========================================
-   DESKTOP & TABLET UI OVERHAUL
+   BULLETPROOF RESPONSIVE UI (NO EXTRA SPACE)
    ========================================= */
 
-/* --- TABLET (768px and up) --- */
-@media (min-width: 768px) {
-    #bottom-dock { display: none !important; }
+/* --- 1. MOBILE BASE (Forces tight layout on all phones) --- */
+.hero-container, 
+.about-container, 
+.contact-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important; /* Tight gap for mobile */
+    width: 100%;
+}
 
+.hub-grid, 
+.video-grid, 
+.instagram-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important; /* Force 1 column on mobile */
+    gap: 24px !important;
+}
+
+.hero-title { font-size: 2.5rem !important; }
+.section-title { font-size: 2rem !important; }
+
+/* --- 2. TABLET UI (768px to 1023px) --- */
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* Hide mobile dock, show top nav */
+    #bottom-dock { display: none !important; }
     #main-nav {
         top: 20px;
-        width: auto;
+        width: 90%;
         max-width: 800px;
         left: 50%;
         transform: translateX(-50%);
     }
-
     .nav-container {
-        padding: 12px 32px;
+        padding: 12px 24px;
         border-radius: 50px;
-        background: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.8);
         backdrop-filter: blur(20px);
         border: 1px solid rgba(255, 255, 255, 0.8);
-        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
     }
 
-    .hero-container {
-        display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 60px;
-        align-items: center;
-    }
-
-    .hero-title { font-size: 4.5rem; }
-
-    .about-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 60px;
-        align-items: center;
-    }
-
-    .hub-grid { grid-template-columns: repeat(2, 1fr); }
-
-    .video-grid { grid-template-columns: repeat(2, 1fr); }
-
+    /* Switch to 2 columns with moderate spacing */
+    .hero-container, 
+    .about-container, 
     .contact-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 60px;
-        align-items: start;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 40px !important; /* Moderate gap for tablet */
+        align-items: center;
     }
+
+    .hub-grid, 
+    .video-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 32px !important;
+    }
+
+    .hero-title { font-size: 3.5rem !important; }
+    .section-title { font-size: 2.5rem !important; }
 }
 
-/* --- DESKTOP / LAPTOP (1024px and up) --- */
+/* --- 3. DESKTOP / LAPTOP UI (1024px and up) --- */
 @media (min-width: 1024px) {
-    .container { max-width: 1200px; }
+    .container { 
+        max-width: 1200px !important; 
+        margin: 0 auto; 
+    }
+
+    /* Larger spacing for big screens */
+    .hero-container, 
+    .about-container, 
+    .contact-container {
+        gap: 60px !important; 
+    }
+
+    .hub-grid { 
+        grid-template-columns: repeat(3, 1fr) !important; 
+    }
+    
+    .instagram-grid { 
+        grid-template-columns: repeat(3, 1fr) !important; 
+    }
+
+    .hero-title { font-size: 4.5rem !important; }
+    .section-title { font-size: 3.5rem !important; }
+    
     .profile-frame { max-width: 500px; margin: 0 auto; }
-    .instagram-grid { grid-template-columns: repeat(3, 1fr); }
-    .section-title { font-size: 3.5rem; }
 }
 
+/* --- 4. LARGE DESKTOPS (1440px and up) --- */
 @media (min-width: 1440px) {
-    .container { max-width: 1400px; }
-    .hero-title { font-size: 5.5rem; }
+    .container { max-width: 1400px !important; }
+    .hero-title { font-size: 5.5rem !important; }
 }
