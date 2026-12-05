@@ -1,4 +1,30 @@
 /* =========================================
+   KILL ZOOM & EXTRA SPACE (Mobile Fix)
+   ========================================= */
+html, body {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    -webkit-text-size-adjust: 100% !important;
+    -ms-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+}
+
+* {
+    box-sizing: border-box !important;
+}
+
+/* Fix for Android bottom space */
+body {
+    min-height: 100vh !important;
+    min-height: -webkit-fill-available !important;
+}
+
+html {
+    height: -webkit-fill-available !important;
+}
+
+/* =========================================
    0. ENGINE CONFIG (CSS Variables)
    ========================================= */
 :root {
