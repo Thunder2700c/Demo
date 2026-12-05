@@ -15,14 +15,14 @@ html, body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Liquid Background */
+/* Liquid Background - MUST BE VISIBLE */
 .liquid-bg {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: -1;
+    z-index: 0;
     overflow: hidden;
     background: radial-gradient(circle at 50% 50%, #0a0a12 0%, #000000 100%);
 }
@@ -77,38 +77,86 @@ html, body {
     100% { transform: translate(-30%, -60%) scale(1.3); }
 }
 
+/* Glass Container */
+.glass-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
 
-/* Glass Card - Now Transparent */
+/* Glass Card - Semi-transparent so text is visible */
 .glass-card {
     position: relative;
     width: 90%;
     max-width: 500px;
-    background: transparent; /* Removed the glass background */
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
     border-radius: 40px;
-    padding: 40px 20px;
+    padding: 60px 40px;
     text-align: center;
     color: #ffffff;
-    box-shadow: none; /* Removed shadow */
-    border: none; /* Removed border */
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    overflow: hidden;
     animation: cardEntrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     opacity: 0;
     transform: translateY(30px) scale(0.95);
 }
 
-/* Add a slight text shadow so white text is readable on transparent background */
-.error-code {
-    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-}
-.error-title {
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
-}
-.error-text {
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+@keyframes cardEntrance {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-/* Remove the anime texture from the corner since the card is transparent now */
-.glass-card::before, .glass-card::after {
-    display: none;
+.error-code {
+    font-size: clamp(6rem, 15vw, 9rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 10px;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.error-title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.error-text {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    font-weight: 400;
+}
+
+.error-text.small {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+    .glass-card {
+        padding: 40px 24px;
+        border-radius: 32px;
+    }
+    .blob { filter: blur(60px); }
 }
