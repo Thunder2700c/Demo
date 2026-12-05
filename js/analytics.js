@@ -1,66 +1,42 @@
 /**
  * SINGH STUDIO RECORDS - Analytics & Feedback
  * File: js/analytics.js
- * Purpose: Real visitor counting and feedback form submission.
- * Services: CountAPI (visitor counter), Formspree (feedback form)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     
     // ==========================================
-    // 1. REAL VISITOR COUNTER (CountAPI)
+    // 1. ANIMATE HARD-CODED COUNTERS (YT & IG)
     // ==========================================
-    const visitorCountEl = document.getElementById('visitor-count');
+    const animatedCounters = document.querySelectorAll('.stat-number[data-target]');
     
-    async function fetchVisitorCount() {
-        if (!visitorCountEl) return;
+    if (animatedCounters.length > 0 && typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.create({
+            trigger: animatedCounters[0].closest('.contact-info'),
+            start: "top 80%",
+            onEnter: () => {
+                animatedCounters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 1500;
+                    const startTime = performance.now();
 
-        try {
-            // CountAPI endpoint - creates a unique counter for this namespace/key
-            // IMPORTANT: Replace 'singh-studio-records' with your own unique namespace
-            const namespace = 'singh-studio-records';
-            const key = 'website-visitors';
-            
-            // Hit endpoint increments and returns the count
-            const response = await fetch(`https://api.countapi.xyz/hit/${namespace}/${key}`);
-            
-            if (!response.ok) throw new Error('CountAPI request failed');
-            
-            const data = await response.json();
-            
-            // Animate the counter number
-            animateCounter(visitorCountEl, data.value);
-            
-        } catch (error) {
-            console.error('Visitor counter error:', error);
-            visitorCountEl.textContent = '—';
-        }
+                    function update(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(target * easeOut);
+                        
+                        counter.textContent = current;
+                        
+                        if (progress < 1) requestAnimationFrame(update);
+                        else counter.textContent = target; // Ensure exact final number
+                    }
+                    requestAnimationFrame(update);
+                });
+            },
+            once: true // Only animate once
+        });
     }
-
-    function animateCounter(element, target) {
-        const duration = 1500;
-        const start = 0;
-        const startTime = performance.now();
-
-        function update(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            
-            // Easing function
-            const easeOut = 1 - Math.pow(1 - progress, 3);
-            const current = Math.floor(start + (target - start) * easeOut);
-            
-            element.textContent = current.toLocaleString();
-            
-            if (progress < 1) {
-                requestAnimationFrame(update);
-            }
-        }
-
-        requestAnimationFrame(update);
-    }
-
-    fetchVisitorCount();
 
     // ==========================================
     // 2. REAL FEEDBACK FORM (Formspree)
@@ -74,8 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (feedbackForm) {
         feedbackForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
-            // Prevent duplicate submissions
             if (submitBtn.disabled) return;
             
             setFormLoading(true);
@@ -84,37 +58,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 const formData = new FormData(feedbackForm);
-                
-                // Submit to Formspree
                 const response = await fetch(feedbackForm.action, {
                     method: 'POST',
                     body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                    headers: { 'Accept': 'application/json' }
                 });
 
                 if (response.ok) {
-                    // Success
                     formStatus.textContent = '✓ Thank you! Your feedback has been received.';
                     formStatus.classList.add('success');
                     feedbackForm.reset();
-                    
-                    // Reset star rating visual
-                    document.querySelectorAll('.star-rating input').forEach(input => {
-                        input.checked = false;
-                    });
+                    document.querySelectorAll('.star-rating input').forEach(input => input.checked = false);
                 } else {
-                    const data = await response.json();
-                    if (data.errors) {
-                        formStatus.textContent = '⚠ ' + data.errors.map(e => e.message).join(', ');
-                    } else {
-                        formStatus.textContent = '⚠ Something went wrong. Please try again.';
-                    }
+                    formStatus.textContent = '⚠ Something went wrong. Please try again.';
                     formStatus.classList.add('error');
                 }
             } catch (error) {
-                console.error('Form submission error:', error);
                 formStatus.textContent = '⚠ Network error. Please check your connection.';
                 formStatus.classList.add('error');
             } finally {
@@ -125,57 +84,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setFormLoading(isLoading) {
         if (!submitBtn) return;
-        
         submitBtn.disabled = isLoading;
         btnText.classList.toggle('hidden', isLoading);
         btnLoading.classList.toggle('hidden', !isLoading);
     }
 
     // ==========================================
-    // 3. SMOOTH SCROLL FOR ANCHOR LINKS
+    // 3. SMOOTH SCROLL & ACTIVE NAV
     // ==========================================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
             if (href === '#') return;
-            
             const target = document.querySelector(href);
             if (target) {
                 e.preventDefault();
-                const offsetTop = target.offsetTop - 100; // Account for fixed nav
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
+                window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
             }
         });
     });
 
-    // ==========================================
-    // 4. ACTIVE NAV LINK ON SCROLL
-    // ==========================================
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
 
     function updateActiveNav() {
         const scrollPos = window.scrollY + 150;
-
         sections.forEach(section => {
             const top = section.offsetTop;
             const height = section.offsetHeight;
             const id = section.getAttribute('id');
-
             if (scrollPos >= top && scrollPos < top + height) {
                 navLinks.forEach(link => {
                     link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    }
+                    if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
                 });
             }
         });
     }
-
     window.addEventListener('scroll', updateActiveNav);
-    updateActiveNav(); // Initial call
+    updateActiveNav();
+
+    // Dynamic Footer Year
+    const yearSpan = document.getElementById('current-year');
+    if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 });
