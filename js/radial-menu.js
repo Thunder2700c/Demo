@@ -16,11 +16,12 @@ document.addEventListener('DOMContentLoaded', function() {
     function openMenu() {
         isOpen = true;
         
-        // Position menu at sticker location
+        // Find exact center of the sticker
         var rect = orb.getBoundingClientRect();
         var centerX = rect.left + rect.width / 2;
         var centerY = rect.top + rect.height / 2;
         
+        // Move menu origin to sticker center
         menu.style.left = centerX + 'px';
         menu.style.top = centerY + 'px';
         menu.classList.add('active');
@@ -30,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Spin the sticker
         gsap.to(orb, { rotation: 180, duration: 0.6, ease: 'back.out(2)' });
 
-        var R = 120;
+        var R = 120; // Radius of the wheel
         var n = items.length;
         var angleStep = 360 / n;
 
@@ -100,6 +101,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.key === 'Escape' && isOpen) closeMenu();
     });
 
-    // Idle float
-    gsap.to(orb, { y: -5, duration: 2, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    // Idle float animation
+    gsap.to('.sticker-wrapper', { y: -8, duration: 2.5, ease: 'sine.inOut', repeat: -1, yoyo: true });
 });
