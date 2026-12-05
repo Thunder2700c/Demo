@@ -3,7 +3,7 @@
    ========================================= */
 .radial-container {
     position: fixed;
-    top: 50%;
+    top: 65%; /* Moved lower from 50% */
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 9999;
