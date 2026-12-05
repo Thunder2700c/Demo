@@ -1745,3 +1745,55 @@ textarea:focus {
         text-align: center;
     }
 }
+
+/* =========================================
+   20. ANNIVERSARY MILESTONE CARD
+   ========================================= */
+.anniversary-card {
+    margin: 36px 0;
+    padding: 12px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--neu-shadow-out);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    position: relative;
+    overflow: hidden;
+}
+
+.anniversary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light);
+}
+
+/* Subtle gold shimmer sweep on hover */
+.anniversary-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 200, 80, 0.15), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.anniversary-card:hover::after {
+    left: 140%;
+}
+
+.anniversary-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-md);
+}
+
+@media (max-width: 768px) {
+    .anniversary-card {
+        margin: 28px 0;
+        padding: 8px;
+    }
+}
